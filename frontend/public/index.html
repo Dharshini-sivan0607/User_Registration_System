@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UserReg</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Register Page -->
+  <div id="page-register" class="page">
+    <div class="card">
+      <div class="card-header">
+        <div class="logo">U</div>
+        <h1>Create an account</h1>
+        <p class="subtitle">Join thousands of users today</p>
+      </div>
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" name="name" placeholder="Jane Doe" />
+          <span class="error-msg" id="err-name"></span>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" name="email" placeholder="jane@example.com" />
+          <span class="error-msg" id="err-email"></span>
+        </div>
+        <div class="form-group">
+          <label for="reg-username">Username</label>
+          <input type="text" id="reg-username" name="username" placeholder="jane_doe42" />
+          <span class="error-msg" id="err-username"></span>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="reg-password" name="password" placeholder="Min 8 chars, 1 uppercase, 1 number" />
+            <button type="button" class="toggle-pass" data-target="reg-password">Show</button>
+          </div>
+          <span class="error-msg" id="err-password"></span>
+        </div>
+        <div class="form-group">
+          <label for="reg-confirm">Confirm Password</label>
+          <input type="password" id="reg-confirm" name="confirmPassword" placeholder="Re-enter password" />
+          <span class="error-msg" id="err-confirmPassword"></span>
+        </div>
+        <div class="form-group">
+          <label for="reg-bio">Bio <span class="optional">(optional)</span></label>
+          <textarea id="reg-bio" name="bio" rows="3" placeholder="Tell us about yourself…"></textarea>
+        </div>
+        <span class="error-msg" id="err-general"></span>
+        <button type="submit" class="btn-primary" id="reg-submit">Create Account</button>
+      </form>
+      <p class="switch-link">Already have an account? <a href="#" id="go-login">Sign in</a></p>
+    </div>
+  </div>
+
+  <!-- Login Page -->
+  <div id="page-login" class="page hidden">
+    <div class="card">
+      <div class="card-header">
+        <div class="logo">U</div>
+        <h1>Sign in</h1>
+        <p class="subtitle">Welcome back!</p>
+      </div>
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-identifier">Username or Email</label>
+          <input type="text" id="login-identifier" name="identifier" placeholder="jane_doe42 or jane@example.com" />
+          <span class="error-msg" id="lerr-identifier"></span>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="login-password" name="password" placeholder="Your password" />
+            <button type="button" class="toggle-pass" data-target="login-password">Show</button>
+          </div>
+          <span class="error-msg" id="lerr-password"></span>
+        </div>
+        <span class="error-msg" id="lerr-general"></span>
+        <button type="submit" class="btn-primary" id="login-submit">Sign In</button>
+      </form>
+      <p class="switch-link">Don't have an account? <a href="#" id="go-register">Sign up</a></p>
+    </div>
+  </div>
+
+  <!-- Profile Page -->
+  <div id="page-profile" class="page hidden">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <div class="logo-sm">U</div>
+        <span>UserReg</span>
+      </div>
+      <button class="btn-logout" id="btn-logout">Sign out</button>
+    </nav>
+    <div class="profile-container">
+
+      <!-- View Mode -->
+      <div id="profile-view">
+        <div class="profile-card">
+          <div class="profile-banner"></div>
+          <div class="profile-body">
+            <div id="profile-avatar" class="avatar-lg"></div>
+            <div class="profile-top-row">
+              <div>
+                <h2 id="profile-name"></h2>
+                <p id="profile-username" class="muted"></p>
+              </div>
+              <button class="btn-secondary" id="btn-edit-profile">Edit Profile</button>
+            </div>
+            <p id="profile-bio" class="bio-text"></p>
+            <div class="info-grid">
+              <div class="info-card"><span class="info-label">📧 Email</span><span id="profile-email" class="info-value"></span></div>
+              <div class="info-card"><span class="info-label">👤 Username</span><span id="profile-uname" class="info-value"></span></div>
+              <div class="info-card"><span class="info-label">🆔 User ID</span><span id="profile-id" class="info-value"></span></div>
+              <div class="info-card"><span class="info-label">📅 Joined</span><span id="profile-joined" class="info-value"></span></div>
+            </div>
+            <div class="verified-badge">
+              <span>✅</span>
+              <div><strong>Verified Account</strong><p>Your account is active and secure.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edit Mode -->
+      <div id="profile-edit" class="hidden">
+        <div class="profile-card">
+          <div class="profile-banner"></div>
+          <div class="profile-body">
+            <h2 style="margin-bottom:20px">Edit Profile</h2>
+            <form id="edit-form" novalidate>
+              <div class="form-group">
+                <label for="edit-name">Full Name</label>
+                <input type="text" id="edit-name" name="name" />
+                <span class="error-msg" id="eerr-name"></span>
+              </div>
+              <div class="form-group">
+                <label for="edit-bio">Bio <span class="optional">(optional)</span></label>
+                <textarea id="edit-bio" name="bio" rows="3"></textarea>
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn-primary" id="edit-submit">Save Changes</button>
+                <button type="button" class="btn-secondary" id="btn-cancel-edit">Cancel</button>
+              </div>
+            </form>
+            <hr class="divider" />
+            <h3>Change Password</h3>
+            <form id="password-form" novalidate>
+              <div class="form-group">
+                <label for="curr-pass">Current Password</label>
+                <input type="password" id="curr-pass" name="currentPassword" placeholder="Enter current password" />
+                <span class="error-msg" id="perr-currentPassword"></span>
+              </div>
+              <div class="form-group">
+                <label for="new-pass">New Password</label>
+                <input type="password" id="new-pass" name="newPassword" placeholder="Min 8 chars, 1 uppercase, 1 number" />
+                <span class="error-msg" id="perr-newPassword"></span>
+              </div>
+              <div class="form-group">
+                <label for="conf-pass">Confirm New Password</label>
+                <input type="password" id="conf-pass" name="confirmPassword" placeholder="Re-enter new password" />
+                <span class="error-msg" id="perr-confirmPassword"></span>
+              </div>
+              <button type="submit" class="btn-primary" id="pass-submit">Update Password</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
